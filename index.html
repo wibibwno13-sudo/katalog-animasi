@@ -167,6 +167,254 @@ body.light .pickBtn.lockedBtn{background:#f3eafd}
 .themePv .miniBtn{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;color:#fff;font-weight:900;font-size:.78rem}
 .confetti{position:absolute;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall 1.15s ease-in forwards}
 @keyframes fall{to{transform:translateY(150px) rotate(560deg);opacity:0}}
+/* ---- efek asli per nama (mapping frontend, data Supabase tetap) ---- */
+.stage{touch-action:pan-y;--mx:50%;--my:50%}
+.stage:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.fx{position:relative;display:inline-grid;place-items:center;max-width:92%}
+.fxBtn{border:none;border-radius:999px;padding:13px 26px;font-family:Fredoka;font-weight:600;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--maroon2),#5b0d20);box-shadow:0 8px 20px rgba(0,0,0,.35);overflow:hidden;isolation:isolate;transition:transform .18s,box-shadow .18s}
+.fxBtn .lbl{position:relative;z-index:3}
+.fxBtn .fill,.fxBtn .shine,.fxBtn .beam{position:absolute;inset:0;pointer-events:none}
+.fx-ripple-click .rip{position:absolute;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.75);transform:translate(-50%,-50%);animation:rip .75s ease-out forwards;z-index:2}
+@keyframes rip{to{width:230px;height:230px;opacity:0}}
+.play .fx-jelly-button{animation:jelly .75s}
+.play .fx-bounce-press{animation:bouncePress .65s}
+@keyframes bouncePress{30%{transform:translateY(5px) scale(.94)}55%{transform:translateY(-9px)}75%{transform:translateY(2px)}}
+.fx-shadow-lift{box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.play .fx-shadow-lift,.stage:hover .fx-shadow-lift{transform:translateY(-7px);box-shadow:0 20px 28px rgba(0,0,0,.45)}
+.fx-slide-fill .fill{background:linear-gradient(90deg,var(--gold),#ff8fa3);transform:translateX(-101%);transition:transform .45s;z-index:1}
+.play .fx-slide-fill .fill,.stage:hover .fx-slide-fill .fill{transform:none}
+.play .fx-slide-fill .lbl{color:#3a2400}
+.fx-shine-sweep .shine{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);transform:translateX(-120%)}
+.play .fx-shine-sweep .shine{animation:sweep .8s ease}
+@keyframes sweep{to{transform:translateX(120%)}}
+.fx-gradient-shift{background:linear-gradient(90deg,#a31636,#f5c542,#2563eb,#a31636);background-size:280% 100%;animation:shine 2.6s linear infinite}
+.fx-3d-press{box-shadow:0 7px 0 #4a0817,0 12px 20px rgba(0,0,0,.35);border-radius:14px}
+.play .fx-3d-press{transform:translateY(6px);box-shadow:0 1px 0 #4a0817}
+.play .fx-wiggle-attention{animation:wiggle .55s}
+@keyframes wiggle{20%{transform:rotate(-4deg)}45%{transform:rotate(4deg)}70%{transform:rotate(-3deg)}}
+.fx-glow-pulse{animation:glowP 1.5s ease-in-out infinite}
+@keyframes glowP{50%{box-shadow:0 0 0 8px rgba(245,197,66,.25),0 0 34px rgba(245,197,66,.9)}}
+.fx-sparkle-burst .sp,.fxConfettiBit{position:absolute;pointer-events:none;animation:burst .85s ease-out forwards;z-index:5}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(.4);opacity:0}}
+.fx-neon-outline{background:#10142e;border:2px solid #22d3ee;box-shadow:0 0 12px #22d3ee,inset 0 0 12px rgba(34,211,238,.55);text-shadow:0 0 8px #22d3ee}
+.play .fx-neon-outline{box-shadow:0 0 26px #22d3ee,inset 0 0 18px rgba(34,211,238,.8)}
+.fx-border-beam{border:2px solid rgba(255,255,255,.25)}
+.fx-border-beam .beam{background:conic-gradient(from var(--a,0deg),transparent 0 78%,var(--gold) 88%,#fff 92%,transparent 100%);animation:beamSpin 1.8s linear infinite;z-index:1}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes beamSpin{to{--a:360deg}}
+.fx-liquid-fill .fill{background:linear-gradient(#38bdf8,#2563eb);top:auto;height:0;transition:height .65s cubic-bezier(.68,-.4,.27,1.3);z-index:1;border-radius:50% 50% 0 0/18px 18px 0 0}
+.play .fx-liquid-fill .fill{height:112%}
+.fx-magnetic-button,.fx-magnetic-hover,.fx-magnetic-card{transition:transform .12s ease-out;will-change:transform}
+.fx-confetti-pop{background:linear-gradient(135deg,#12b76a,#0a8a4d)}
+.play .fx-confetti-pop{animation:jelly .6s}
+.fx-morph-pill{min-width:158px;transition:all .5s cubic-bezier(.68,-.55,.27,1.55)}
+.play .fx-morph-pill{min-width:54px;width:54px;height:54px;padding:0;border-radius:50%;background:#12b76a}
+.play .fx-morph-pill .lbl{font-size:0}.play .fx-morph-pill .lbl:after{content:"✓";font-size:1.5rem}
+/* teks */
+.fxText{font-family:Fredoka;font-weight:700;font-size:1.65rem;text-align:center;line-height:1.15;color:#fff}
+.play .fx-fade-up-text{animation:fadeUp .7s both}@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}}
+.play .fx-zoom-in-title{animation:zoomIn .65s both}@keyframes zoomIn{from{opacity:0;transform:scale(.45)}60%{transform:scale(1.14)}}
+.fx-gradient-wave,.fx-rainbow-text{background:linear-gradient(90deg,#ffd977,#ff8fa3,#8ecbff,#2ee6a8,#ffd977);background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.4s linear infinite}
+.fx-shine-text{background:linear-gradient(105deg,#fff 35%,#ffd977 50%,#fff 65%);background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.play .fx-shine-text{animation:shine 1s linear}
+.fx-bounce-letters span,.fx-wavy-text span{display:inline-block}
+.play .fx-bounce-letters span{animation:letterBounce .7s both;animation-delay:calc(var(--i)*70ms)}
+@keyframes letterBounce{35%{transform:translateY(-16px) scale(1.15)}65%{transform:translateY(3px)}}
+.fx-wavy-text span{animation:wv 1.15s ease-in-out infinite;animation-delay:calc(var(--i)*90ms)}
+.fx-typewriter{font-family:'Courier New',monospace;white-space:nowrap;overflow:hidden;border-right:4px solid var(--gold);width:0}
+.play .fx-typewriter{animation:typeIn 1.5s steps(13) forwards,caret .5s step-end infinite alternate}
+@keyframes typeIn{to{width:13ch}}@keyframes caret{50%{border-color:transparent}}
+.fx-rotating-words{display:inline-flex;gap:.35em;align-items:baseline}.fx-rotating-words .rot{display:inline-block;color:var(--gold);min-width:5.2em;text-align:left}
+.play .fx-rotating-words .rot{animation:rotWord .45s both}@keyframes rotWord{from{opacity:0;transform:translateY(14px) rotateX(70deg)}}
+.fx-shadow-pop{text-shadow:3px 3px 0 #a31636,6px 6px 0 rgba(0,0,0,.35)}
+.play .fx-shadow-pop{animation:shadowPop .55s}@keyframes shadowPop{50%{transform:scale(1.1);text-shadow:6px 6px 0 #a31636,12px 12px 0 rgba(0,0,0,.35)}}
+.fx-neon-flicker{color:#ffd977;text-shadow:0 0 7px #f5c542,0 0 22px #a31636}
+.play .fx-neon-flicker{animation:flick .9s steps(1)}@keyframes flick{0%,18%,42%{opacity:.25}10%,30%,55%,100%{opacity:1}}
+.play .fx-blur-reveal{animation:blurIn 1s both}@keyframes blurIn{from{filter:blur(16px);opacity:.2;letter-spacing:.25em}}
+.fx-outline-fill{color:transparent;-webkit-text-stroke:2px #fff;background:linear-gradient(90deg,var(--gold),#ff8fa3);background-size:0 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-size .8s}
+.play .fx-outline-fill{background-size:100% 100%}
+.fx-glitch-text{position:relative}.fx-glitch-text:before,.fx-glitch-text:after{content:attr(data-t);position:absolute;inset:0;opacity:0}
+.play .fx-glitch-text:before{opacity:.85;color:#22d3ee;animation:gl1 .5s steps(2)} .play .fx-glitch-text:after{opacity:.85;color:#ff5d7a;animation:gl2 .5s steps(2)}
+@keyframes gl1{25%{transform:translate(-4px,2px)}75%{transform:translate(3px,-2px)}}@keyframes gl2{25%{transform:translate(4px,-2px)}75%{transform:translate(-3px,2px)}}
+.fx-stroke-draw svg{width:190px;height:64px;overflow:visible}.fx-stroke-draw path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520}
+.play .fx-stroke-draw path{animation:draw 1.5s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.fx-marquee-text{overflow:hidden;width:100%;white-space:nowrap}.fx-marquee-text div{display:inline-block;animation:mq 6s linear infinite}
+/* gooey + nav */
+.fxGooey{display:flex;gap:4px;background:rgba(0,0,0,.38);padding:7px;border-radius:999px;position:relative;min-width:230px;justify-content:space-between;touch-action:none}
+.fxGooey .drop{position:absolute;top:6px;left:6px;width:calc((100% - 12px)/4);height:42px;border-radius:999px;background:var(--gold);transition:left .45s cubic-bezier(.68,-.55,.27,1.4),width .25s;filter:url(#none)}
+.fxGooey b{position:relative;z-index:2;flex:1;text-align:center;padding:10px 4px;border-radius:999px;font-size:.9rem;color:#fff;transition:color .25s}
+.fxGooey b.on{color:#3a2400}
+.fx-droplet-drag .drop{width:52px;height:52px;top:2px;border-radius:58% 42% 55% 45%/48% 58% 42% 52%;cursor:grab;transition:none;box-shadow:inset -6px -8px 14px rgba(163,22,54,.35),inset 6px 8px 12px rgba(255,255,255,.65)}
+.fx-blob-menu .blob{width:74px;height:74px;border-radius:58% 42% 55% 45%/48% 58% 42% 52%;background:linear-gradient(135deg,var(--gold),#ff8fa3);display:grid;place-items:center;font-size:1.7rem;transition:all .55s cubic-bezier(.68,-.55,.27,1.4)}
+.stage.on .fx-blob-menu .blob{width:218px;height:82px;border-radius:42px;font-size:1rem}
+.fx-liquid-tabs .drop{background:linear-gradient(90deg,#38bdf8,#a78bfa)}
+.fx-gooey-toggle{width:92px;height:50px;border-radius:999px;background:rgba(255,255,255,.28);position:relative;transition:.35s}
+.fx-gooey-toggle i{position:absolute;top:5px;left:6px;width:40px;height:40px;border-radius:58% 42% 55% 45%;background:#fff;transition:left .45s cubic-bezier(.68,-.55,.27,1.6),transform .3s}
+.stage.on .fx-gooey-toggle{background:var(--ok)}.stage.on .fx-gooey-toggle i{left:46px;transform:rotate(140deg)}
+.fx-blob-cursor-trail{width:100%;height:100%;min-height:104px}.fx-blob-cursor-trail .blobDot{position:absolute;width:34px;height:34px;border-radius:58% 42% 55% 45%;background:rgba(245,197,66,.75);transform:translate(-50%,-50%);pointer-events:none;animation:blobFade .8s forwards}
+@keyframes blobFade{to{transform:translate(-50%,-50%) scale(1.9);opacity:0}}
+/* cards */
+.fxCard{width:168px;min-height:96px;border-radius:17px;background:linear-gradient(145deg,#fff,#ffe4ec);color:#23153a;display:grid;place-items:center;padding:12px;text-align:center;font-family:Fredoka;font-weight:600;box-shadow:0 14px 28px rgba(0,0,0,.3);transition:transform .4s,box-shadow .4s;transform-style:preserve-3d}
+.fxCard small{font-family:Nunito;font-weight:800;color:#7a5a72}
+.stage:hover .fx-hover-lift-card,.play .fx-hover-lift-card{transform:translateY(-10px);box-shadow:0 26px 36px rgba(0,0,0,.42)}
+.fx-tilt-card-3d,.fx-tilt-follow{will-change:transform}
+.fx-flip-card{perspective:700px;background:none;box-shadow:none;padding:0}.fx-flip-card .inner{position:relative;width:168px;height:98px;transform-style:preserve-3d;transition:transform .65s}
+.stage.on .fx-flip-card .inner{transform:rotateY(180deg)}
+.fx-flip-card .face{position:absolute;inset:0;display:grid;place-items:center;border-radius:17px;backface-visibility:hidden;background:linear-gradient(145deg,#fff,#ffe4ec);box-shadow:0 14px 28px rgba(0,0,0,.3)}
+.fx-flip-card .back{transform:rotateY(180deg);background:linear-gradient(145deg,var(--gold),#ff8fa3)}
+.fx-expand-card{width:150px}.play .fx-expand-card,.stage.on .fx-expand-card{width:228px;min-height:112px;transform:scale(1.03)}
+.fx-expand-card .more{max-height:0;overflow:hidden;transition:max-height .45s}.stage.on .fx-expand-card .more{max-height:44px}
+.fx-parallax-card{overflow:hidden;background:linear-gradient(160deg,#1d2650,#a31636);color:#fff}
+.fx-parallax-card .layer{position:absolute;border-radius:50%;background:rgba(255,217,119,.65);transition:transform .15s}
+.fx-stack-cards{width:190px;height:108px}.fx-stack-cards .miniCard{position:absolute;inset:8px 24px;border-radius:15px;display:grid;place-items:center;font-family:Fredoka;color:#23153a;box-shadow:0 12px 24px rgba(0,0,0,.3);transition:transform .45s;touch-action:none}
+.fx-swipe-card{touch-action:none;cursor:grab}.fx-swipe-card .verdict{position:absolute;top:10px;font-weight:900;padding:3px 9px;border-radius:7px;opacity:0}
+.fx-carousel-3d{width:230px;height:104px;perspective:650px}.fx-carousel-3d .ring{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s}
+.fx-carousel-3d .pane{position:absolute;left:65px;top:10px;width:100px;height:82px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;color:#23153a;box-shadow:0 12px 22px rgba(0,0,0,.3)}
+/* cursor */
+.fxCursor{width:100%;height:108px;border-radius:16px;background:rgba(0,0,0,.24);border:1.5px dashed rgba(255,255,255,.45);overflow:hidden}
+.fxCursor .guide{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.82);font-weight:900;font-size:.82rem}
+.trailBit{position:absolute;pointer-events:none;transform:translate(-50%,-50%);animation:trailFade .95s ease-out forwards;z-index:4}
+@keyframes trailFade{to{transform:translate(-50%,-150%) scale(1.5) rotate(35deg);opacity:0}}
+.fx-spotlight-follow{background:radial-gradient(105px circle at var(--mx) var(--my),rgba(255,217,119,.95),rgba(20,27,61,.9) 68%)}
+.fx-hold-to-fill{width:82px;height:82px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--hold,0)*1turn),rgba(255,255,255,.25) 0);display:grid;place-items:center;touch-action:none}
+.fx-hold-to-fill i{width:64px;height:64px;border-radius:50%;background:#23153a;display:grid;place-items:center;font-style:normal;font-family:Fredoka;color:#fff}
+/* pixel */
+.fxPixel{image-rendering:pixelated}
+.pixelArt{display:grid;gap:2px}.pixelArt i{width:13px;height:13px;border-radius:2px;background:transparent}
+.pixelArt i.on{background:var(--c,#f5c542);box-shadow:inset -2px -2px 0 rgba(0,0,0,.18)}
+.fx-pixel-grove .pixelArt i.on{animation:pixSway 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*45ms)}
+@keyframes pixSway{50%{transform:translateY(-2px)}}
+.play .fx-pixel-heart{animation:heartbeat .8s}
+.fx-pixel-rain{width:210px;height:104px;overflow:hidden}.fx-pixel-rain i{position:absolute;width:11px;height:11px;border-radius:2px;animation:pixRain 1.25s linear infinite}
+@keyframes pixRain{from{transform:translateY(-18px)}to{transform:translateY(118px)}}
+.fx-pixel-grid-wave .pixelArt i{background:rgba(255,255,255,.2);animation:pix 1.5s ease-in-out infinite;animation-delay:calc(var(--i)*55ms)}
+.fx-retro-scanline{width:216px;height:98px;border-radius:14px;background:linear-gradient(135deg,#312e81,#a31636);display:grid;place-items:center;font-family:'Courier New',monospace;font-weight:900;letter-spacing:.12em;overflow:hidden}
+.fx-retro-scanline:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 5px);animation:scanMove 1.2s linear infinite}
+@keyframes scanMove{to{background-position:0 10px}}
+.fx-pixel-button{border-radius:4px;box-shadow:0 6px 0 #4a0817,6px 0 0 rgba(0,0,0,.18);font-family:'Courier New',monospace}
+.play .fx-pixel-button{transform:translateY(5px);box-shadow:0 1px 0 #4a0817}
+/* berguna + anti slop */
+.fxUseful{min-width:205px}
+.fx-toast-notif{background:#23153a;color:#ffe9b0;border:1.5px solid var(--gold);padding:13px 18px;border-radius:14px;font-weight:900;transform:translateY(46px);opacity:0;transition:.45s cubic-bezier(.68,-.55,.27,1.4)}
+.play .fx-toast-notif,.stage.on .fx-toast-notif{transform:none;opacity:1}
+.fx-skeleton-loading,.fx-skeleton-shimmer{width:205px;background:rgba(255,255,255,.92);border-radius:15px;padding:14px;overflow:hidden}
+.fx-skeleton-loading i,.fx-skeleton-shimmer i{display:block;height:12px;border-radius:99px;background:#ddd6fe;margin:8px 0;position:relative;overflow:hidden}
+.fx-skeleton-loading i{animation:skelPulse 1.1s ease-in-out infinite}@keyframes skelPulse{50%{opacity:.45}}
+.fx-skeleton-shimmer i:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1.25s infinite}
+.fx-progress-bar,.fx-progress-stripes{width:205px;height:19px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden}
+.fx-progress-bar i,.fx-progress-stripes i{display:block;height:100%;width:12%;border-radius:999px;background:linear-gradient(90deg,var(--gold),#ff8fa3);transition:width 1.1s ease}
+.play .fx-progress-bar i,.play .fx-progress-stripes i{width:92%}
+.fx-progress-stripes i{background:repeating-linear-gradient(45deg,var(--gold) 0 12px,#e8a812 12px 24px);animation:stripeMove .7s linear infinite}
+@keyframes stripeMove{to{background-position:34px 0}}
+.fx-badge-pop{background:var(--gold);color:#3a2400;font-family:Fredoka;font-weight:700;padding:11px 20px;border-radius:999px;box-shadow:0 9px 18px rgba(0,0,0,.3)}
+.play .fx-badge-pop{animation:jelly .7s}
+.fx-modal-pop{width:205px;background:#fff;color:#23153a;border-radius:18px;padding:16px;text-align:center;box-shadow:0 18px 34px rgba(0,0,0,.35);transform:scale(.55);opacity:0;transition:.45s cubic-bezier(.68,-.55,.27,1.55)}
+.stage.on .fx-modal-pop{transform:none;opacity:1}
+.fx-accordion-smooth,.fx-faq-smooth-pro{width:218px;background:#fff;color:#23153a;border-radius:15px;padding:12px 15px;text-align:left;font-weight:900}
+.fx-accordion-smooth .ans,.fx-faq-smooth-pro .ans{max-height:0;overflow:hidden;color:#6b5578;font-size:.85rem;transition:max-height .45s}
+.stage.on .fx-accordion-smooth .ans,.stage.on .fx-faq-smooth-pro .ans{max-height:52px}
+.fx-back-to-top{width:60px;height:60px;border-radius:50%;background:var(--gold);color:#3a2400;display:grid;place-items:center;font-size:1.55rem;box-shadow:0 12px 24px rgba(0,0,0,.35);transform:translateY(34px);opacity:.35;transition:.45s}
+.play .fx-back-to-top{transform:none;opacity:1}
+.fx-border-beam-card{overflow:hidden}.fx-border-beam-card:before{content:"";position:absolute;inset:0;background:conic-gradient(from var(--a,0deg),transparent 0 76%,var(--gold) 88%,#fff 92%,transparent 100%);animation:beamSpin 2s linear infinite}
+.fx-border-beam-card>*{position:relative;z-index:1;background:rgba(255,255,255,.94);border-radius:14px;padding:18px 24px}
+.fx-dynamic-pill-nav{min-width:238px}.fx-dynamic-pill-nav .drop{background:linear-gradient(90deg,#ff8fa3,var(--gold))}
+.fx-bento-grid{display:grid;grid-template-columns:repeat(3,58px);grid-auto-rows:42px;gap:7px}
+.fx-bento-grid i{border-radius:13px;display:grid;place-items:center;font-style:normal;font-size:1.25rem;color:#23153a;transition:transform .3s}
+.play .fx-bento-grid i{transform:scale(1.05) rotate(-1deg)}
+.fx-spotlight-card{background:radial-gradient(115px circle at var(--mx) var(--my),rgba(255,217,119,.98),#fff 62%)}
+.fx-text-reveal-mask{overflow:hidden}.fx-text-reveal-mask span{display:inline-block;transform:translateY(110%);transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.play .fx-text-reveal-mask span,.stage.on .fx-text-reveal-mask span{transform:none}
+.fx-marquee-logo{overflow:hidden;width:100%;white-space:nowrap;font-family:Fredoka;font-size:1.05rem}.fx-marquee-logo div{display:inline-block;animation:mq 7s linear infinite}
+.fx-aurora-background,.fx-gradient-mesh{width:226px;height:102px;border-radius:17px;overflow:hidden;display:grid;place-items:center;font-family:Fredoka;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.fx-aurora-background{background:radial-gradient(120px 70px at 20% 20%,#2ee6a8,transparent),radial-gradient(140px 80px at 85% 15%,#a78bfa,transparent),radial-gradient(130px 90px at 55% 100%,#ff5d8f,transparent),#141b3d;background-size:180% 180%;animation:auroraMove 4s ease-in-out infinite alternate}
+@keyframes auroraMove{to{background-position:90% 70%,10% 90%,80% 0,0 0}}
+.fx-gradient-mesh{background:radial-gradient(circle at 18% 22%,#ffd977,transparent 45%),radial-gradient(circle at 84% 18%,#ff8fa3,transparent 48%),radial-gradient(circle at 58% 92%,#8ecbff,transparent 52%),#7c3aed;background-size:170% 170%;animation:auroraMove 5s ease-in-out infinite alternate}
+.fx-glass-panel,.fxGlass{background:rgba(255,255,255,.2);backdrop-filter:blur(12px) saturate(150%);border:1.5px solid rgba(255,255,255,.62);border-radius:19px;padding:17px 23px;font-family:Fredoka;font-weight:600;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 13px 27px rgba(0,0,0,.27)}
+.fx-noise-texture{width:218px;height:98px;border-radius:16px;background:linear-gradient(135deg,#312e81,#a31636);display:grid;place-items:center;font-family:Fredoka;overflow:hidden}
+.fx-noise-texture:after{content:"";position:absolute;inset:-40%;background-image:radial-gradient(rgba(255,255,255,.75) .7px,transparent .8px);background-size:5px 5px;opacity:.32;animation:noiseShift .35s steps(3) infinite}
+@keyframes noiseShift{50%{transform:translate(8px,-6px)}}
+.fx-animated-counter{font-family:Fredoka;font-size:2rem;color:#fff}.fx-animated-counter small{display:block;font-family:Nunito;font-size:.78rem;text-align:center;color:#ffe9b0}
+.fx-tabs-indicator{min-width:226px;background:rgba(0,0,0,.3);border-radius:14px;padding:7px;position:relative;display:flex}
+.fx-tabs-indicator .line{position:absolute;bottom:5px;left:8px;width:calc((100% - 16px)/3);height:4px;border-radius:99px;background:var(--gold);transition:left .45s cubic-bezier(.68,-.55,.27,1.4)}
+.fx-tabs-indicator b{flex:1;text-align:center;padding:9px 2px;color:#fff}.fx-tabs-indicator b.on{color:var(--gold)}
+.fx-avatar-stack{display:flex}.fx-avatar-stack i{width:52px;height:52px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-style:normal;font-size:1.35rem;margin-left:-13px;box-shadow:0 8px 16px rgba(0,0,0,.28);transition:transform .3s}
+.fx-avatar-stack i:first-child{margin-left:0}.play .fx-avatar-stack i{transform:translateY(-7px)}
+.fx-pricing-toggle{background:#fff;color:#23153a;border-radius:17px;padding:14px 18px;text-align:center;min-width:196px}
+.fx-pricing-toggle .price{font-family:Fredoka;font-size:1.55rem;color:var(--maroon2)}
+.fx-sticky-cta-bar{width:232px;background:#fff;color:#23153a;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;box-shadow:0 15px 28px rgba(0,0,0,.32);transform:translateY(30px);transition:.45s}
+.play .fx-sticky-cta-bar{transform:none}.fx-sticky-cta-bar b{flex:1}.fx-sticky-cta-bar span{background:var(--gold);padding:8px 13px;border-radius:999px;font-weight:900}
+/* liquid glass */
+.play .fxGlass{animation:floaty 1.3s ease-in-out}
+.fx-aurora-glass{background:linear-gradient(135deg,rgba(46,230,168,.35),rgba(167,139,250,.35),rgba(255,93,143,.35));background-size:200%;animation:shine 3s linear infinite}
+.fx-glass-bottom-nav,.fx-glass-dock{display:flex;gap:8px;padding:10px 13px;border-radius:999px}
+.fx-glass-bottom-nav b,.fx-glass-dock b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.24);transition:transform .3s}
+.play .fx-glass-dock b{transform:translateY(-8px) scale(1.18)}
+.fx-glass-button{border-radius:999px;padding:13px 27px}
+.fx-frosted-modal{min-width:208px;text-align:center;transform:scale(.7);opacity:.45;transition:.45s cubic-bezier(.68,-.55,.27,1.5)}
+.stage.on .fx-frosted-modal{transform:none;opacity:1}
+.fx-glass-badge{border-radius:999px;padding:9px 17px;font-size:.9rem}
+.fx-refraction-border{border:2px solid transparent;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) padding-box,conic-gradient(from var(--a,0deg),#22d3ee,#ff8fa3,var(--gold),#2ee6a8,#22d3ee) border-box;animation:beamSpin 2.4s linear infinite}
+/* loading 25 */
+.fxLoad{width:112px;height:92px;display:grid;place-items:center;color:#fff;font-family:Fredoka}
+.ld-ring{width:56px;height:56px;border-radius:50%;border:7px solid rgba(255,255,255,.28);border-top-color:var(--gold);animation:spin .85s linear infinite}
+.ld-dots{display:flex;gap:8px}.ld-dots i{width:16px;height:16px;border-radius:50%;background:var(--gold);animation:dotb .85s ease-in-out infinite}.ld-dots i:nth-child(2){animation-delay:.14s;background:#ff8fa3}.ld-dots i:nth-child(3){animation-delay:.28s;background:#8ecbff}
+.ld-bars{display:flex;gap:6px;align-items:flex-end;height:54px}.ld-bars i{width:11px;border-radius:6px;background:linear-gradient(#ffd977,#a31636);animation:barw .95s ease-in-out infinite}
+.ld-pulse{width:48px;height:48px;border-radius:50%;background:var(--gold);animation:pulseCircle 1.15s ease-out infinite}@keyframes pulseCircle{0%{transform:scale(.55);opacity:1;box-shadow:0 0 0 0 rgba(245,197,66,.65)}100%{transform:scale(1);opacity:.55;box-shadow:0 0 0 34px rgba(245,197,66,0)}}
+.ld-orbit{width:66px;height:66px;border:2px dashed rgba(255,255,255,.45);border-radius:50%;animation:spin 1.5s linear infinite;position:relative}.ld-orbit i{position:absolute;top:-9px;left:24px;width:18px;height:18px;border-radius:50%;background:var(--gold)}.ld-orbit b{position:absolute;inset:23px;border-radius:50%;background:#ff8fa3}
+.ld-flip{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#ff8fa3);animation:flipSq 1.15s ease-in-out infinite}@keyframes flipSq{50%{transform:perspective(240px) rotateY(180deg)}100%{transform:perspective(240px) rotateY(360deg) rotateX(180deg)}}
+.ld-heart{font-size:3rem;animation:heartbeat .85s ease-in-out infinite}
+.ld-star{font-size:3rem;animation:spin 1.5s linear infinite}
+.ld-ripple{width:22px;height:22px;border-radius:50%;background:#8ecbff;box-shadow:0 0 0 0 rgba(142,203,255,.7);animation:rippleLd 1.25s ease-out infinite}@keyframes rippleLd{to{box-shadow:0 0 0 42px rgba(142,203,255,0)}}
+.ld-waveText span{display:inline-block;animation:wv 1s ease-in-out infinite;animation-delay:calc(var(--i)*80ms)}
+.ld-clock{width:62px;height:62px;border:5px solid #fff;border-radius:50%;position:relative}.ld-clock:before,.ld-clock:after{content:"";position:absolute;left:50%;bottom:50%;width:4px;border-radius:99px;background:var(--gold);transform-origin:bottom}.ld-clock:before{height:23px;animation:spin 1.2s linear infinite}.ld-clock:after{height:16px;background:#ff8fa3;animation:spin 5s linear infinite}
+.ld-ballWrap{text-align:center}.ld-ball{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#ff8fa3 42%,#a31636);animation:ballBounce .75s ease-in infinite alternate}.ld-ballWrap i{display:block;width:42px;height:8px;border-radius:50%;background:rgba(0,0,0,.35);margin:5px auto 0;animation:shadowScale .75s ease-in infinite alternate}@keyframes ballBounce{to{transform:translateY(38px) scale(1.12,.82)}}@keyframes shadowScale{to{transform:scale(1.25);opacity:.65}}
+.ld-stretch{width:96px;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--gold),#ff8fa3);animation:stretchLd 1s ease-in-out infinite}@keyframes stretchLd{50%{transform:scaleX(.35)}}
+.ld-grid{display:grid;grid-template-columns:repeat(3,19px);gap:6px}.ld-grid i{width:19px;height:19px;border-radius:5px;background:var(--gold);animation:gridFade 1.15s ease-in-out infinite;animation-delay:calc(var(--i)*110ms)}@keyframes gridFade{50%{opacity:.18;transform:scale(.72)}}
+.ld-spiral{width:62px;height:62px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--gold),transparent,#ff8fa3,transparent);-webkit-mask:radial-gradient(circle,transparent 34%,#000 36%);mask:radial-gradient(circle,transparent 34%,#000 36%);animation:spin 1s linear infinite}
+.ld-pac{font-size:2.7rem;animation:pacMove 1s ease-in-out infinite alternate}.ld-pacDots{letter-spacing:8px;color:var(--gold)}@keyframes pacMove{to{transform:translateX(24px)}}
+.ld-typing{background:#fff;color:#23153a;border-radius:18px 18px 18px 5px;padding:13px 18px;display:flex;gap:6px}.ld-typing i{width:10px;height:10px;border-radius:50%;background:#a31636;animation:dotb .8s infinite}
+.ld-shield{font-size:3rem;animation:pulseCircle 1.3s ease-out infinite}
+.ld-cart{font-size:2.8rem;animation:cartRoll 1.15s ease-in-out infinite alternate}@keyframes cartRoll{to{transform:translateX(34px) rotate(4deg)}}
+.ld-paw{font-size:1.55rem;letter-spacing:7px}.ld-paw span{display:inline-block;opacity:.18;animation:pawStep 1.2s infinite;animation-delay:calc(var(--i)*220ms)}@keyframes pawStep{35%{opacity:1;transform:translateY(-5px)}}
+.ld-coin{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff3b0,#f5c542 58%,#b45309);display:grid;place-items:center;color:#7a4a00;font-size:1.5rem;animation:coinFlip 1s ease-in-out infinite}@keyframes coinFlip{50%{transform:rotateY(88deg) scale(.82)}}
+.ld-rocket{font-size:3rem;animation:rocketLd 1.25s ease-in infinite}@keyframes rocketLd{0%{transform:translateY(30px)}70%{transform:translateY(-24px)}100%{transform:translateY(-42px);opacity:0}}
+.ld-infinity svg{width:104px;height:58px}.ld-infinity path{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-dasharray:90 260;animation:infMove 1.5s linear infinite}@keyframes infMove{to{stroke-dashoffset:-350}}
+/* micro 14 */
+.fxMicro{min-width:150px;color:#fff}
+.fx-like-burst{font-size:2.8rem}.stage.on .fx-like-burst{animation:heartbeat .75s}
+.fx-add-cart-fly{font-size:1.05rem}.fx-add-cart-fly .flyItem{position:absolute;left:18px;top:4px;font-size:1.7rem;opacity:0;z-index:4}.fx-add-cart-fly .cartTarget{position:absolute;right:2px;bottom:-4px;font-size:2rem}
+.play .fx-add-cart-fly .flyItem{animation:flyCart .9s ease-in forwards}@keyframes flyCart{35%{opacity:1;transform:translate(62px,-34px) scale(.8)}100%{opacity:0;transform:translate(128px,24px) scale(.35)}}
+.fx-toggle-spring{width:82px;height:45px;border-radius:999px;background:rgba(255,255,255,.3);position:relative;transition:.3s}
+.fx-toggle-spring i{position:absolute;top:5px;left:5px;width:35px;height:35px;border-radius:50%;background:#fff;transition:left .42s cubic-bezier(.68,-.7,.27,1.7)}
+.stage.on .fx-toggle-spring{background:var(--ok)}.stage.on .fx-toggle-spring i{left:42px}
+.fx-checkbox-draw,.fx-radio-pop,.fx-copy-success,.fx-save-check{display:flex;align-items:center;gap:11px;font-family:Fredoka;font-size:1.05rem}
+.fx-checkbox-draw .box{width:42px;height:42px;border:3px solid #fff;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.fx-checkbox-draw svg{width:30px;height:30px}.fx-checkbox-draw path{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-dasharray:42;stroke-dashoffset:42;transition:stroke-dashoffset .45s}
+.stage.on .fx-checkbox-draw path{stroke-dashoffset:0}
+.fx-radio-pop .ring{width:40px;height:40px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center}.fx-radio-pop .ring i{width:0;height:0;border-radius:50%;background:var(--gold);transition:.35s cubic-bezier(.68,-.55,.27,1.8)}
+.stage.on .fx-radio-pop .ring i{width:21px;height:21px}
+.fx-input-focus-glow{width:216px;background:#fff;color:#8a7396;border-radius:14px;padding:14px 16px;text-align:left;font-weight:800;border:3px solid transparent;transition:.35s}
+.stage.on .fx-input-focus-glow{color:#23153a;border-color:var(--gold);box-shadow:0 0 0 6px rgba(245,197,66,.3),0 0 28px rgba(245,197,66,.75)}
+.fx-copy-success .ic,.fx-save-check .ic{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.35rem;transition:.35s}
+.stage.on .fx-copy-success .ic,.stage.on .fx-save-check .ic{background:var(--ok);transform:rotate(360deg) scale(1.08)}
+.fx-delete-shake{font-size:2.6rem}.play .fx-delete-shake{animation:shakeX .55s}@keyframes shakeX{20%{transform:translateX(-7px) rotate(-5deg)}45%{transform:translateX(7px) rotate(5deg)}70%{transform:translateX(-4px)}}
+.fx-bell-ring{font-size:2.8rem;transform-origin:top center}.play .fx-bell-ring{animation:bellSwing .75s}@keyframes bellSwing{20%{transform:rotate(18deg)}45%{transform:rotate(-15deg)}70%{transform:rotate(8deg)}}
+.fx-star-rating{font-size:1.75rem;letter-spacing:3px}.fx-star-rating span{filter:grayscale(1);opacity:.45;transition:.3s;display:inline-block}
+.stage.on .fx-star-rating span{filter:none;opacity:1;transform:translateY(-4px) scale(1.12);transition-delay:calc(var(--i)*90ms)}
+.fx-quantity-stepper{display:flex;align-items:center;gap:14px;background:#fff;color:#23153a;border-radius:999px;padding:8px 12px;font-family:Fredoka}
+.fx-quantity-stepper b{width:36px;height:36px;border-radius:50%;background:#ffe4ec;display:grid;place-items:center}.fx-quantity-stepper .qty{font-size:1.35rem;min-width:28px;text-align:center}
+.play .fx-quantity-stepper .qty{animation:jelly .5s}
+.fx-pull-refresh{height:96px;display:grid;place-items:center;color:#fff;font-weight:900}.fx-pull-refresh .arrow{font-size:2.2rem;transition:transform .25s}.fx-pull-refresh .spinRing{display:none}
+.stage.on .fx-pull-refresh .arrow{display:none}.stage.on .fx-pull-refresh .spinRing{display:block}
+.fx-slide-to-confirm{width:238px;height:58px;border-radius:999px;background:rgba(0,0,0,.38);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;touch-action:none;overflow:hidden}
+.fx-slide-to-confirm .knob{position:absolute;left:5px;top:5px;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#3a2400;display:grid;place-items:center;font-size:1.25rem;cursor:grab;z-index:2;box-shadow:0 7px 16px rgba(0,0,0,.35)}
+.fx-slide-to-confirm .fillBar{position:absolute;left:0;top:0;bottom:0;width:54px;background:rgba(46,230,168,.55)}
+.stage.on .fx-slide-to-confirm{background:rgba(18,183,106,.75)}
+.fxFont{font-size:1.8rem;text-align:center;line-height:1.2;color:#fff}.play .fxFont{animation:jelly .65s}
+.fxTheme{width:188px;border-radius:17px;padding:14px;color:#23153a;box-shadow:0 13px 26px rgba(0,0,0,.3);text-align:left;transition:transform .4s}
+.play .fxTheme{transform:translateY(-6px) rotate(-1deg)}
+.fxTheme b{font-family:Fredoka}.fxTheme .mini{height:9px;border-radius:99px;background:rgba(0,0,0,.15);margin-top:8px}.fxTheme .miniBtn{display:inline-block;margin-top:11px;padding:6px 15px;border-radius:999px;color:#fff;font-weight:900;font-size:.8rem}
+
 /* ---- sections / modal / bottom ---- */
 .secTitle{font-size:1.35rem;margin:26px 0 4px}
 .secSub{color:var(--mut);font-weight:700;margin:0 0 12px}
@@ -310,7 +558,7 @@ body.light a{color:var(--maroon2)}
   </div>
 
   <h2 class="secTitle">🎬 Katalog Animasi</h2>
-  <p class="secSub">Klik area demo buat nyoba efek + suaranya. Tombol <b>Pilih</b> buat masukin ke daftar pilihanmu.</p>
+  <p class="secSub">Klik, tahan, atau seret area demo buat nyoba efek aslinya + suara khasnya. Tombol <b>Pilih</b> buat masukin ke daftar pilihanmu.</p>
   <div class="toolbar">
     <div class="searchRow">
       <input id="searchInput" placeholder="🔍 Cari animasi… contoh: confetti, glass, loading">
@@ -327,7 +575,7 @@ body.light a{color:var(--maroon2)}
   </div>
 
   <h2 class="secTitle">🔊 Suara Klik</h2>
-  <p class="secSub">Pilih satu gaya suara klik buat webmu. Klik kartunya buat dengar contohnya. Suara di atas levelmu terkunci.</p>
+  <p class="secSub">Pilih satu gaya suara klik buat webmu. Klik kartunya buat dengar contohnya. Semua suara bebas dipilih di semua level.</p>
   <div id="soundGrid" class="soundGrid"></div>
 
   <h2 class="secTitle">🎨 Catatan Tambahan</h2>
@@ -666,59 +914,427 @@ var STAGE_BG=[
  "linear-gradient(135deg,#5b0d20,#b45309)","linear-gradient(135deg,#1e3a8a,#7a1226)"];
 var FONT_FAM={"Fredoka Bold":"Fredoka","Baloo 2":"'Baloo 2'","Chewy":"Chewy","Patrick Hand":"'Patrick Hand'","Comic Neue":"'Comic Neue'","Caveat":"Caveat","Luckiest Guy":"'Luckiest Guy'","Mochiy Pop One":"'Mochiy Pop One'"};
 var THEME_PV={"Pastel Pink":["#ffe4ec","#ff5d8f"],"Mint Fresh":["#dcfce7","#12b76a"],"Sky Blue":["#dbeafe","#2563eb"],"Lavender Dream":["#ede9fe","#7c3aed"],"Peach Cream":["#ffedd5","#ea580c"],"Mono Clean":["#f4f4f5","#18181b"]};
+/* Preview dipetakan dari NAMA animasi di Supabase (frontend saja).
+   Data, level, kode akses, dan admin tidak berubah / tidak seed ulang.
+   Animasi baru dari admin yang namanya belum dikenal memakai
+   preview_type bawaannya sebagai fallback. */
+function fxSlug(name){return String(name||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function fxLetters(word){return word.split("").map(function(ch,i){return '<span style="--i:'+i+'">'+esc(ch)+"</span>"}).join("")}
+function fxPixelArt(rows,colors){
+  var cells="",idx=0;
+  rows.forEach(function(row){row.split("").forEach(function(ch){
+    cells+='<i class="'+(ch==="."?"":"on")+'" style="--i:'+(idx++)+';--c:'+(colors[ch]||"#f5c542")+'"></i>';
+  })});
+  return '<span class="pixelArt" style="grid-template-columns:repeat('+rows[0].length+',13px)">'+cells+"</span>";
+}
+var FX_HEART=[".XX...XX.","XXXX.XXXX","XXXXXXXXX",".XXXXXXX.","..XXXXX..","...XXX...","....X...."];
+var FX_GROVE=["..G....G.",".GGG..GGG","GGGGG.GGG","..T....T.","..T....T.","FFFFFFFFF",".F..F..F."];
 function previewHTML(a){
-  var seed=a.seed||1, v=seed%4, name=esc(a.name);
+  var slug=fxSlug(a.name), name=esc(a.name), first=esc(String(a.name).split(" ")[0]);
+  var btn=function(label,extra){return '<span class="fx fxBtn fx-'+slug+'">'+(extra||"")+'<span class="lbl">'+label+"</span></span>"};
+  switch(slug){
+    /* Tombol 17 */
+    case "ripple-click": return btn("🛒 Checkout");
+    case "jelly-button": return btn("🍮 Pencet Aku");
+    case "bounce-press": return btn("🛒 Keranjang");
+    case "shadow-lift": return btn("⭐ Order Sekarang");
+    case "slide-fill": return btn("➡️ Lanjut Order",'<span class="fill"></span>');
+    case "shine-sweep": return btn("✨ Premium",'<span class="shine"></span>');
+    case "gradient-shift": return btn("🌈 Mulai Sekarang");
+    case "3d-press": return btn("🎮 Mainkan");
+    case "wiggle-attention": return btn("🔥 Promo Hari Ini!");
+    case "glow-pulse": return btn("🚀 Checkout");
+    case "sparkle-burst": return btn("✨ Klik Aku");
+    case "neon-outline": return btn("💡 Buka Toko");
+    case "border-beam": return btn("👑 Sultan",'<span class="beam"></span>');
+    case "liquid-fill": return btn("💧 Isi Keranjang",'<span class="fill"></span>');
+    case "magnetic-button": return btn("🧲 Dekati Aku");
+    case "confetti-pop": return btn("🎉 Berhasil!");
+    case "morph-pill": return btn("Kirim Pesanan");
+    /* Teks 17 */
+    case "fade-up-text": return '<span class="fx fxText fx-fade-up-text">Halo Kak 👋</span>';
+    case "zoom-in-title": return '<span class="fx fxText fx-zoom-in-title">WIbuyyyy ✨</span>';
+    case "gradient-wave": return '<span class="fx fxText fx-gradient-wave">WIbuyyyy</span>';
+    case "shine-text": return '<span class="fx fxText fx-shine-text">PREMIUM ✨</span>';
+    case "bounce-letters": return '<span class="fx fxText fx-bounce-letters">'+fxLetters("WIbuyyyy")+"</span>";
+    case "typewriter": return '<span class="fx fxText fx-typewriter">Halo kakak…</span>';
+    case "wavy-text": return '<span class="fx fxText fx-wavy-text">'+fxLetters("WIbuyyyy")+"</span>";
+    case "rotating-words": return '<span class="fx fxText fx-rotating-words">Web <span class="rot">cepat</span></span>';
+    case "shadow-pop": return '<span class="fx fxText fx-shadow-pop">PROMO!</span>';
+    case "neon-flicker": return '<span class="fx fxText fx-neon-flicker">OPEN 24 JAM</span>';
+    case "blur-reveal": return '<span class="fx fxText fx-blur-reveal">WIbuyyyy</span>';
+    case "outline-fill": return '<span class="fx fxText fx-outline-fill">WIbuyyyy</span>';
+    case "scramble-text": return '<span class="fx fxText fx-scramble-text" data-word="WIbuyyyy">X#@!%&amp;*</span>';
+    case "glitch-text": return '<span class="fx fxText fx-glitch-text" data-t="WIbuyyyy">WIbuyyyy</span>';
+    case "rainbow-text": return '<span class="fx fxText fx-rainbow-text">WIbuyyyy 🌈</span>';
+    case "stroke-draw": return '<span class="fx fx-stroke-draw"><svg viewBox="0 0 200 64"><path d="M8 12 L28 52 L46 18 L62 52 L82 12 M96 50 C110 18 132 18 128 38 C125 54 104 56 98 46 M142 14 C158 34 176 34 192 14"/></svg></span>';
+    case "marquee-text": return '<span class="fx fxText fx-marquee-text"><div>✨ PROMO ✨ ORDER SEKARANG ✨ PROMO ✨ ORDER SEKARANG ✨&nbsp;</div></span>';
+    /* Gooey Nav */
+    case "gooey-bottom-nav": case "liquid-tabs": case "droplet-drag": case "dynamic-pill-nav":
+      return '<span class="fx fxGooey fx-'+slug+'"><span class="drop"></span><b class="on">🏠</b><b>🛍️</b><b>🛒</b><b>👤</b></span>';
+    case "blob-menu": return '<span class="fx fx-blob-menu"><span class="blob">☰<span class="blobLbl"></span></span></span>';
+    case "gooey-toggle": return '<span class="fx fx-gooey-toggle"><i></i></span>';
+    case "blob-cursor-trail": return '<span class="fx fx-blob-cursor-trail"><span class="guide" style="position:absolute;inset:0;display:grid;place-items:center;font-weight:900;color:rgba(255,255,255,.85)">seret jari di sini 🫧</span></span>';
+    /* Motion Cards */
+    case "hover-lift-card": return '<span class="fx fxCard fx-hover-lift-card"><span>🛍️ Produk Unggulan<br><small>Rp40.000 • ⭐ 4,9</small></span></span>';
+    case "tilt-card-3d": return '<span class="fx fxCard fx-tilt-card-3d"><span>🎴 Kartu 3D<br><small>gerakkan jari di atasnya</small></span></span>';
+    case "flip-card": return '<span class="fx fx-flip-card"><span class="inner"><span class="face">🛍️ Klik buat balik</span><span class="face back">🎁 Garansi 30 hari!</span></span></span>';
+    case "expand-card": return '<span class="fx fxCard fx-expand-card"><span>📦 Netflix 1P1U<br><small>Rp40.000 / bulan</small><span class="more"><br><small>1 profil • garansi • proses cepat ✨</small></span></span></span>';
+    case "parallax-card": return '<span class="fx fxCard fx-parallax-card"><span class="layer" data-depth="14" style="width:54px;height:54px;left:14px;top:10px"></span><span class="layer" data-depth="-22" style="width:30px;height:30px;right:20px;bottom:12px;background:rgba(255,143,163,.8)"></span><span style="position:relative;z-index:2">🌌 Parallax<br><small style="color:#ffe9b0">lapisannya bergerak beda</small></span></span>';
+    case "stack-cards": return '<span class="fx fx-stack-cards">'
+      +'<span class="miniCard" style="background:#dbeafe;transform:rotate(-5deg) translateY(7px)">💙</span>'
+      +'<span class="miniCard" style="background:#dcfce7;transform:rotate(4deg) translateY(3px)">💚</span>'
+      +'<span class="miniCard topCard" style="background:#ffe4ec">🩷 Geser aku</span></span>';
+    case "swipe-card": return '<span class="fx fxCard fx-swipe-card"><span class="verdict" style="left:10px;color:#12b76a;border:2px solid #12b76a">SUKA</span><span class="verdict" style="right:10px;color:#e11d48;border:2px solid #e11d48">LEWAT</span><span>🛍️ Produk Gemes<br><small>geser kiri / kanan</small></span></span>';
+    case "magnetic-card": return '<span class="fx fxCard fx-magnetic-card"><span>🧲 Kartu Magnet<br><small>dekatkan jari / kursor</small></span></span>';
+    case "carousel-3d": return '<span class="fx fx-carousel-3d"><span class="ring">'
+      +["🩷|#ffe4ec","💛|#fef3c7","💙|#dbeafe","💚|#dcfce7","💜|#ede9fe"].map(function(x,i){
+        var p=x.split("|");return '<span class="pane" style="background:'+p[1]+';transform:rotateY('+(i*72)+'deg) translateZ(92px)">'+p[0]+"</span>"}).join("")
+      +"</span></span>";
+    /* Cursor & Sentuh */
+    case "sparkle-trail": case "heart-trail": case "bubble-trail": case "star-trail":
+      return '<span class="fx fxCursor fx-'+slug+'"><span class="guide">seret jari / kursor di sini ✨</span></span>';
+    case "spotlight-follow": return '<span class="fx fxCursor fx-spotlight-follow"><span class="guide">🔦 sorotannya mengikuti</span></span>';
+    case "magnetic-hover": return '<span class="fx fxBtn fx-magnetic-hover"><span class="lbl">🧲 Magnet</span></span>';
+    case "tilt-follow": return '<span class="fx fxCard fx-tilt-follow"><span>🎴 Ikuti Jarimu<br><small>miring mengikuti posisi</small></span></span>';
+    case "hold-to-fill": return '<span class="fx fx-hold-to-fill"><i>TAHAN</i></span>';
+    /* Pixel */
+    case "pixel-grove": return '<span class="fx fxPixel fx-pixel-grove">'+fxPixelArt(FX_GROVE,{G:"#2ee6a8",T:"#b45309",F:"#8ecbff"})+"</span>";
+    case "pixel-heart": return '<span class="fx fxPixel fx-pixel-heart">'+fxPixelArt(FX_HEART,{X:"#ff5d8f"})+"</span>";
+    case "pixel-rain": var rain="";for(var ri=0;ri<26;ri++)rain+='<i style="left:'+(4+(ri*37)%92)+'%;top:-14px;background:'+["#f5c542","#ff8fa3","#8ecbff","#2ee6a8"][ri%4]+';animation-delay:'+((ri%9)*.16)+'s"></i>';
+      return '<span class="fx fx-pixel-rain">'+rain+"</span>";
+    case "pixel-grid-wave": var cells="";for(var gi=0;gi<28;gi++)cells+='<i style="--i:'+gi+'"></i>';
+      return '<span class="fx fxPixel fx-pixel-grid-wave"><span class="pixelArt" style="grid-template-columns:repeat(7,15px)">'+cells+"</span></span>";
+    case "retro-scanline": return '<span class="fx fx-retro-scanline">▶ PLAY • RETRO</span>';
+    case "pixel-button": return btn("▶ START");
+    /* Animasi Berguna */
+    case "confetti-sukses": return '<span class="fx fxBtn fx-confetti-pop"><span class="lbl">🎉 Checkout Sukses</span></span>';
+    case "toast-notif": return '<span class="fx fxUseful fx-toast-notif">✅ Masuk keranjang!</span>';
+    case "skeleton-loading": return '<span class="fx fxUseful fx-skeleton-loading"><i style="width:55%"></i><i></i><i style="width:72%"></i></span>';
+    case "progress-bar": return '<span class="fx fxUseful fx-progress-bar"><i></i></span>';
+    case "badge-pop": return '<span class="fx fx-badge-pop">🎉 PROMO -50%</span>';
+    case "modal-pop": return '<span class="fx fxUseful fx-modal-pop"><b>🎁 Ada Promo!</b><br><small>Klik lagi buat tutup</small></span>';
+    case "accordion-smooth": case "faq-smooth-pro":
+      return '<span class="fx fx-'+slug+'">❓ Garansinya gimana?<span class="ans"><br>Diganti baru kalau bermasalah, dibantu sampai beres ✨</span></span>';
+    case "back-to-top": return '<span class="fx fx-back-to-top">⬆️</span>';
+    /* Anti AI Slop UI 16 */
+    case "border-beam-card": return '<span class="fx fxCard fx-border-beam-card"><span>👑 Kartu Unggulan</span></span>';
+    case "bento-grid": return '<span class="fx fx-bento-grid">'
+      +'<i style="background:#ffe4ec;grid-column:span 2">🛍️</i><i style="background:#fef3c7">⭐</i>'
+      +'<i style="background:#dbeafe">💙</i><i style="background:#dcfce7;grid-column:span 2">🚀 Order</i></span>';
+    case "spotlight-card": return '<span class="fx fxCard fx-spotlight-card"><span>🔦 Spotlight<br><small>gerakkan jari di kartu</small></span></span>';
+    case "text-reveal-mask": return '<span class="fx fxText fx-text-reveal-mask"><span>WIbuyyyy ✨</span></span>';
+    case "marquee-logo": return '<span class="fx fx-marquee-logo"><div>🛍️ CEK DULU! • ✨ WIbuyyyy • 💖 PALU GADA • 🛍️ CEK DULU! • ✨ WIbuyyyy • 💖 PALU GADA •&nbsp;</div></span>';
+    case "aurora-background": return '<span class="fx fx-aurora-background">🌌 Aurora</span>';
+    case "glass-panel": return '<span class="fx fx-glass-panel">🫧 Panel Kaca</span>';
+    case "gradient-mesh": return '<span class="fx fx-gradient-mesh">🎨 Gradient Mesh</span>';
+    case "noise-texture": return '<span class="fx fx-noise-texture">🌫️ Noise Grain</span>';
+    case "animated-counter": return '<span class="fx fx-animated-counter"><span class="countNum">0</span><small>customer puas ⭐</small></span>';
+    case "tabs-indicator": return '<span class="fx fx-tabs-indicator"><span class="line"></span><b class="on">Semua</b><b>Promo</b><b>Baru</b></span>';
+    case "avatar-stack": return '<span class="fx fx-avatar-stack">'
+      +["🐱|#ffe4ec","🐰|#fef3c7","🦊|#ffedd5","🐼|#e0e7ff","🐸|#dcfce7"].map(function(x){var p=x.split("|");return '<i style="background:'+p[1]+'">'+p[0]+"</i>"}).join("")+"</span>";
+    case "pricing-toggle": return '<span class="fx fx-pricing-toggle"><b class="perLbl">Bulanan</b><div class="price">Rp40.000</div><small>klik buat ganti periode</small></span>';
+    case "sticky-cta-bar": return '<span class="fx fx-sticky-cta-bar"><b>🛒 Total Rp40.000</b><span>Order</span></span>';
+    /* Liquid Glass 8 */
+    case "liquid-glass-card": return '<span class="fx fxGlass fx-liquid-glass-card">🫧 Liquid Glass</span>';
+    case "aurora-glass": return '<span class="fx fxGlass fx-aurora-glass">🌌 Aurora Glass</span>';
+    case "glass-bottom-nav": return '<span class="fx fxGlass fx-glass-bottom-nav"><b>🏠</b><b>🛍️</b><b>🛒</b><b>👤</b></span>';
+    case "glass-button": return '<span class="fx fxGlass fx-glass-button">✨ Tombol Kaca</span>';
+    case "frosted-modal": return '<span class="fx fxGlass fx-frosted-modal">🧊 Popup Kaca Es<br><small>klik buat buka / tutup</small></span>';
+    case "glass-badge": return '<span class="fx fxGlass fx-glass-badge">⭐ Best Seller</span>';
+    case "refraction-border": return '<span class="fx fxGlass fx-refraction-border">💎 Refraction</span>';
+    case "glass-dock": return '<span class="fx fxGlass fx-glass-dock"><b>🏠</b><b>🛍️</b><b>💬</b><b>⚙️</b></span>';
+    /* Loading 25 */
+    case "spinner-ring": return '<span class="fx fxLoad"><span class="ld-ring"></span></span>';
+    case "dots-bounce": return '<span class="fx fxLoad"><span class="ld-dots"><i></i><i></i><i></i></span></span>';
+    case "bars-wave": return '<span class="fx fxLoad"><span class="ld-bars">'+[0,1,2,3,4].map(function(i){return '<i style="animation-delay:'+(i*.13)+'s"></i>'}).join("")+"</span></span>";
+    case "pulse-circle": return '<span class="fx fxLoad"><span class="ld-pulse"></span></span>';
+    case "skeleton-shimmer": return '<span class="fx fxUseful fx-skeleton-shimmer"><i style="width:55%"></i><i></i><i style="width:72%"></i></span>';
+    case "progress-stripes": return '<span class="fx fxUseful fx-progress-stripes"><i></i></span>';
+    case "orbit-loader": return '<span class="fx fxLoad"><span class="ld-orbit"><i></i><b></b></span></span>';
+    case "flip-square": return '<span class="fx fxLoad"><span class="ld-flip"></span></span>';
+    case "heart-beat-loader": return '<span class="fx fxLoad"><span class="ld-heart">💖</span></span>';
+    case "star-spin": return '<span class="fx fxLoad"><span class="ld-star">⭐</span></span>';
+    case "ripple-loader": return '<span class="fx fxLoad"><span class="ld-ripple"></span></span>';
+    case "wave-text-loader": return '<span class="fx fxLoad"><span class="ld-waveText">'+fxLetters("Loading…")+"</span></span>";
+    case "clock-loader": return '<span class="fx fxLoad"><span class="ld-clock"></span></span>';
+    case "bounce-ball": return '<span class="fx fxLoad"><span class="ld-ballWrap"><span class="ld-ball"></span><i></i></span></span>';
+    case "stretch-line": return '<span class="fx fxLoad"><span class="ld-stretch"></span></span>';
+    case "grid-fade": var gc="";for(var ci=0;ci<9;ci++)gc+='<i style="--i:'+ci+'"></i>';
+      return '<span class="fx fxLoad"><span class="ld-grid">'+gc+"</span></span>";
+    case "spiral-loader": return '<span class="fx fxLoad"><span class="ld-spiral"></span></span>';
+    case "pac-loader": return '<span class="fx fxLoad"><span><span class="ld-pac">🟡</span><span class="ld-pacDots">•••</span></span></span>';
+    case "typing-dots": return '<span class="fx fxLoad"><span class="ld-typing"><i></i><i></i><i></i></span></span>';
+    case "shield-pulse": return '<span class="fx fxLoad"><span class="ld-shield">🛡️</span></span>';
+    case "cart-roll": return '<span class="fx fxLoad"><span class="ld-cart">🛒</span></span>';
+    case "paw-steps": return '<span class="fx fxLoad"><span class="ld-paw"><span style="--i:0">🐾</span><span style="--i:1">🐾</span><span style="--i:2">🐾</span><span style="--i:3">🐾</span></span></span>';
+    case "coin-flip": return '<span class="fx fxLoad"><span class="ld-coin">Rp</span></span>';
+    case "rocket-launch": return '<span class="fx fxLoad"><span class="ld-rocket">🚀</span></span>';
+    case "infinity-loop": return '<span class="fx fxLoad"><span class="ld-infinity"><svg viewBox="0 0 104 58"><path d="M52 29 C36 6 8 6 8 29 C8 52 36 52 52 29 C68 6 96 6 96 29 C96 52 68 52 52 29 Z"/></svg></span></span>';
+    /* Micro-interaction 14 */
+    case "like-burst": return '<span class="fx fxMicro fx-like-burst">🤍</span>';
+    case "add-cart-fly": return '<span class="fx fxBtn fx-add-cart-fly"><span class="flyItem">🛍️</span><span class="lbl">＋ Keranjang</span><span class="cartTarget">🛒</span></span>';
+    case "toggle-spring": return '<span class="fx fx-toggle-spring"><i></i></span>';
+    case "checkbox-draw": return '<span class="fx fxMicro fx-checkbox-draw"><span class="box"><svg viewBox="0 0 30 30"><path d="M5 16 L12 23 L25 7"/></svg></span>Setuju</span>';
+    case "radio-pop": return '<span class="fx fxMicro fx-radio-pop"><span class="ring"><i></i></span>Pilihan A</span>';
+    case "input-focus-glow": return '<span class="fx fx-input-focus-glow">✏️ Nama kamu…</span>';
+    case "save-check": return '<span class="fx fxMicro fx-save-check"><span class="ic">💾</span><span>Simpan</span></span>';
+    case "copy-success": return '<span class="fx fxMicro fx-copy-success"><span class="ic">📋</span><span class="cpLbl">Salin Kode</span></span>';
+    case "delete-shake": return '<span class="fx fxMicro fx-delete-shake">🗑️</span>';
+    case "bell-ring": return '<span class="fx fxMicro fx-bell-ring">🔔</span>';
+    case "star-rating": return '<span class="fx fxMicro fx-star-rating">'+[0,1,2,3,4].map(function(i){return '<span style="--i:'+i+'">⭐</span>'}).join("")+"</span>";
+    case "quantity-stepper": return '<span class="fx fx-quantity-stepper"><b>−</b><span class="qty">1</span><b>＋</b></span>';
+    case "pull-refresh": return '<span class="fx fx-pull-refresh"><span><span class="arrow">⬇️</span><span class="spinRing ld-ring" style="width:42px;height:42px"></span><br><small>tarik ke bawah</small></span></span>';
+    case "slide-to-confirm": return '<span class="fx fx-slide-to-confirm"><span class="fillBar"></span><span class="knob">➡️</span><span class="slideLbl">Geser buat order</span></span>';
+  }
+  /* Font + Tema + fallback admin baru */
+  if(a.preview_type==="font"||FONT_FAM[a.name])
+    return '<span class="fx fxFont" style="font-family:'+(FONT_FAM[a.name]||"Fredoka")+'">Toko Gemes ✨<br><small style="font-size:.85rem">'+name+"</small></span>";
+  if(a.preview_type==="theme"||THEME_PV[a.name]){var th=THEME_PV[a.name]||["#ffe4ec","#ff5d8f"];
+    return '<span class="fx fxTheme" style="background:'+th[0]+'"><b>🛍️ Nama Toko</b><div class="mini"></div><div class="mini" style="width:65%"></div><span class="miniBtn" style="background:'+th[1]+'">Order</span></span>';}
   switch(a.preview_type){
-    case "button": return '<span class="pvBtn'+(v===1?" goldb":"")+'">'+(v===0?"🛒 Checkout":v===1?"⭐ Order Sekarang":v===2?"💖 Suka":"🚀 Mulai")+"</span>";
-    case "text":
-      if(/Wave|Wavy/.test(a.name))return '<span class="pvText wave">'+ "WIbuyyyy".split("").map(function(ch,i){return '<span style="animation-delay:'+(i*.09)+'s">'+ch+"</span>"}).join("")+"</span>";
-      if(/Gradient|Rainbow|Shine/.test(a.name))return '<span class="pvText gradText">WIbuyyyy ✨</span>';
-      if(/Typewriter/.test(a.name))return '<span class="pvText">Halo kak…▌</span>';
-      if(/Neon/.test(a.name))return '<span class="pvText" style="color:#ffd977;text-shadow:0 0 8px #f5c542,0 0 22px #a31636">OPEN 24 JAM</span>';
-      return '<span class="pvText">'+name.split(" ")[0]+" ✨</span>";
-    case "card": return '<span class="pvCard">🛍️ '+name.split(" ")[0]+"</span>";
-    case "glass": return '<span class="glass">🫧 '+name+"</span>";
-    case "loading":
-      if(/Dots|Typing/.test(a.name))return '<span class="dots"><i></i><i></i><i></i></span>';
-      if(/Bars/.test(a.name))return '<span class="bars">'+[0,1,2,3,4].map(function(i){return '<i style="animation-delay:'+(i*.13)+'s"></i>'}).join("")+"</span>";
-      if(/Progress/.test(a.name))return '<span class="prog"><i></i></span>';
-      if(/Heart/.test(a.name))return '<span class="heartPv">💖</span>';
-      if(/Star|Coin/.test(a.name))return '<span class="heartPv" style="display:inline-block;animation:spin 1.6s linear infinite">⭐</span>';
-      return '<span class="loader"></span>';
-    case "gooey": return '<span class="gooey"><b>🏠</b><b class="on">🛍️ Katalog</b><b>🛒</b><b>👤</b></span>';
-    case "cursor": return '<span class="trail">'+(/Heart/.test(a.name)?"💖💗💖":/Bubble/.test(a.name)?"🫧🫧🫧":/Star/.test(a.name)?"⭐✨⭐":"✨💫✨")+"</span>";
-    case "pixel":
-      if(/Heart/.test(a.name))return '<span style="font-size:2.6rem;image-rendering:pixelated">❤️</span>';
-      var cells="";for(var i=0;i<28;i++)cells+='<i style="animation-delay:'+((i%7)*.14+Math.floor(i/7)*.1)+'s"></i>';
-      return '<span class="pixelGrid">'+cells+"</span>";
-    case "micro":
-      if(/Toggle/.test(a.name))return '<span class="togglePv"><i></i></span>';
-      if(/Like|Heart/.test(a.name))return '<span class="heartPv">❤️</span>';
-      if(/Bell/.test(a.name))return '<span class="heartPv">🔔</span>';
-      if(/Star/.test(a.name))return '<span style="font-size:1.7rem;letter-spacing:3px">⭐⭐⭐⭐⭐</span>';
-      if(/Slide/.test(a.name))return '<span class="gooey"><b class="on">➡️</b><b>Geser buat order</b></span>';
-      return '<span class="badgePv">✓ Berhasil</span>';
-    case "useful":
-      if(/Toast/.test(a.name))return '<span class="badgePv" style="background:#23153a;color:#ffe9b0">✅ Masuk keranjang</span>';
-      if(/Progress/.test(a.name))return '<span class="prog"><i></i></span>';
-      if(/Skeleton/.test(a.name))return '<span class="themePv" style="background:rgba(255,255,255,.85)"><b>Memuat…</b><div class="mini"></div><div class="mini" style="width:70%"></div></span>';
-      return '<span class="badgePv">🎉 PROMO</span>';
-    case "font": return '<span class="fontPv" style="font-family:'+(FONT_FAM[a.name]||"Fredoka")+'">Toko Gemes ✨</span>';
-    case "theme": var th=THEME_PV[a.name]||["#ffe4ec","#ff5d8f"];
-      return '<span class="themePv" style="background:'+th[0]+'"><b>🛍️ Nama Toko</b><div class="mini"></div><div class="mini" style="width:65%"></div><span class="miniBtn" style="background:'+th[1]+'">Order</span></span>';
-    case "marquee": return '<span class="marquee"><div>✨ PROMO ✨ ORDER SEKARANG ✨ PROMO ✨ ORDER SEKARANG ✨&nbsp;</div></span>';
-    case "confetti": return '<span style="font-size:2.4rem">🎉</span>';
-    default: return '<span class="pvBtn">Coba Aku ✨</span>';
+    case "text": return '<span class="fx fxText">'+first+" ✨</span>";
+    case "card": return '<span class="fx fxCard"><span>🛍️ '+first+"</span></span>";
+    case "glass": return '<span class="fx fxGlass">🫧 '+name+"</span>";
+    case "loading": return '<span class="fx fxLoad"><span class="ld-ring"></span></span>';
+    case "gooey": return '<span class="fx fxGooey"><span class="drop"></span><b class="on">🏠</b><b>🛍️</b><b>🛒</b><b>👤</b></span>';
+    case "cursor": return '<span class="fx fxCursor"><span class="guide">seret jari di sini ✨</span></span>';
+    case "pixel": return '<span class="fx fxPixel">'+fxPixelArt(FX_HEART,{X:"#f5c542"})+"</span>";
+    case "micro": return '<span class="fx fx-badge-pop">✓ '+first+"</span>";
+    case "useful": return '<span class="fx fx-badge-pop">🎉 '+first+"</span>";
+    case "marquee": return '<span class="fx fxText fx-marquee-text"><div>✨ '+name+" ✨ "+name+" ✨&nbsp;</div></span>";
+    case "confetti": return '<span class="fx fxBtn fx-confetti-pop"><span class="lbl">🎉 '+first+"</span></span>";
+    default: return btn("✨ "+first);
   }
 }
 function burstConfetti(stage){
   var colors=["#f5c542","#ff5d8f","#8ecbff","#2ee6a8","#c4b5fd"];
-  for(var i=0;i<22;i++){
+  for(var i=0;i<26;i++){
     var s=document.createElement("span");s.className="confetti";
     s.style.left=(8+Math.random()*84)+"%";s.style.top="-16px";
     s.style.background=colors[i%colors.length];s.style.animationDelay=(Math.random()*.25)+"s";
     stage.appendChild(s);(function(el){setTimeout(function(){el.remove()},1700)})(s);
   }
+}
+function burstBits(stage,glyphs){
+  var r=stage.getBoundingClientRect();
+  for(var i=0;i<14;i++){
+    var s=document.createElement("span");s.className="fxConfettiBit";
+    s.textContent=glyphs[i%glyphs.length];
+    s.style.left=(r.width/2)+"px";s.style.top=(r.height/2)+"px";s.style.fontSize=(13+Math.random()*12)+"px";
+    s.style.setProperty("--dx",(Math.random()*190-95)+"px");
+    s.style.setProperty("--dy",(Math.random()*130-85)+"px");
+    stage.appendChild(s);(function(el){setTimeout(function(){el.remove()},950)})(s);
+  }
+}
+/* Suara khas per efek: pola nada diturunkan dari nama, jadi tiap
+   animasi bunyinya beda. Pilihan suara klik customer tetap bebas. */
+function fxSound(a){
+  if(!soundOn)return;
+  var slug=fxSlug(a.name),h=0;
+  for(var i=0;i<slug.length;i++)h=(h*31+slug.charCodeAt(i))>>>0;
+  var base=330+(h%9)*55, wave=["sine","triangle","square","sine"][h%4],
+      vol=wave==="square"?.055:.13, step=[1,1.25,1.5,2][h%4];
+  if(/confetti|fanfare|sukses|morph|rocket/.test(slug)){[523,659,784,1046].forEach(function(f,j){tone(f,.18,"triangle",.14,j*.08)})}
+  else if(/heart|like|bell|ding|star|coin|badge/.test(slug)){tone(base*2,.3,"sine",.13);tone(base*3,.24,"sine",.06,.03)}
+  else if(/gooey|liquid|blob|droplet|bubble|jelly|boing/.test(slug)){tone(base*.6,.34,"sine",.17,0,base*1.9)}
+  else if(/delete|glitch|neon|laser/.test(slug)){tone(base*2.4,.2,"sawtooth",.06,0,base*.7)}
+  else if(/typewriter|scramble|pixel|retro|pac/.test(slug)){for(var k=0;k<5;k++)tone(base*(1+k*.18),.06,"square",.05,k*.07)}
+  else if(/slide|swipe|drag|trail|whoosh|marquee|carousel/.test(slug)){tone(base*.7,.3,"triangle",.11,0,base*2.2)}
+  else if(/loading|spinner|orbit|spiral|infinity|clock/.test(slug)){[0,1,2].forEach(function(j){tone(base*Math.pow(step,j),.16,"sine",.11,j*.11)})}
+  else{tone(base,.13,wave,vol,0,base*step);tone(base*step,.18,wave,vol*.9,.08,base*step*1.2);
+    if(h%3===0)tone(base*step*1.5,.2,"sine",.09,.16)}
+  /* nada tanda tangan dari hash nama: tiap efek bunyinya beda */
+  tone(900+(h%37)*31,.09,"sine",.045,.24,1200+(h%29)*37);
+}
+var FX_TOGGLE={"flip-card":1,"expand-card":1,"gooey-toggle":1,"toggle-spring":1,"checkbox-draw":1,
+  "radio-pop":1,"input-focus-glow":1,"copy-success":1,"save-check":1,"star-rating":1,"like-burst":1,
+  "modal-pop":1,"accordion-smooth":1,"faq-smooth-pro":1,"frosted-modal":1,"toast-notif":1,"text-reveal-mask":1};
+function bindStage(stage,a){
+  var slug=fxSlug(a.name), drag=null, holdTimer=null, holdStart=0, lastTrail=0;
+  function pos(ev){var r=stage.getBoundingClientRect();
+    return {x:ev.clientX-r.left,y:ev.clientY-r.top,w:r.width,h:r.height,
+      px:(ev.clientX-r.left)/r.width,py:(ev.clientY-r.top)/r.height};}
+  function spawnTrail(p){
+    var now=Date.now(); if(now-lastTrail<45)return; lastTrail=now;
+    var glyph=/heart/.test(slug)?"💖":/bubble/.test(slug)?"🫧":/star/.test(slug)?"⭐":"✨";
+    var s=document.createElement("span");
+    if(slug==="blob-cursor-trail"){s.className="blobDot"}
+    else{s.className="trailBit";s.textContent=glyph;s.style.fontSize=(15+Math.random()*13)+"px"}
+    s.style.left=p.x+"px";s.style.top=p.y+"px";
+    (stage.querySelector(".fxCursor,.fx-blob-cursor-trail")||stage).appendChild(s);
+    setTimeout(function(){s.remove()},980);
+  }
+  function moveFx(p){
+    stage.style.setProperty("--mx",(p.px*100)+"%");
+    stage.style.setProperty("--my",(p.py*100)+"%");
+    var tilt=stage.querySelector(".fx-tilt-card-3d,.fx-tilt-follow");
+    if(tilt)tilt.style.transform="perspective(650px) rotateY("+((p.px-.5)*30)+"deg) rotateX("+((.5-p.py)*24)+"deg) scale(1.06)";
+    var mag=stage.querySelector(".fx-magnetic-button,.fx-magnetic-hover,.fx-magnetic-card");
+    if(mag)mag.style.transform="translate("+((p.px-.5)*34)+"px,"+((p.py-.5)*22)+"px)";
+    stage.querySelectorAll(".fx-parallax-card .layer").forEach(function(l){
+      var d=parseFloat(l.getAttribute("data-depth"))||10;
+      l.style.transform="translate("+((p.px-.5)*d)+"px,"+((p.py-.5)*d)+"px)";
+    });
+    if(/trail/.test(slug))spawnTrail(p);
+    if(drag){
+      var dx=p.x-drag.x, dy=p.y-drag.y;
+      if(slug==="droplet-drag"||slug==="gooey-bottom-nav"||slug==="liquid-tabs"||slug==="dynamic-pill-nav"){
+        var nav=stage.querySelector(".fxGooey"),drop=stage.querySelector(".drop");
+        if(nav&&drop){var nr=nav.getBoundingClientRect(),max=nr.width-drop.offsetWidth-12;
+          var left=Math.max(6,Math.min(max,p.x-(nr.left-stage.getBoundingClientRect().left)-drop.offsetWidth/2));
+          drop.style.left=left+"px";
+          var items=nav.querySelectorAll("b"),idx=Math.min(3,Math.max(0,Math.floor((left/max)*4)));
+          items.forEach(function(b,j){b.classList.toggle("on",j===idx)});
+        }
+      }
+      if(slug==="swipe-card"){
+        var card=stage.querySelector(".fx-swipe-card");
+        if(card){card.style.transform="translateX("+dx+"px) rotate("+(dx/9)+"deg)";
+          card.querySelectorAll(".verdict").forEach(function(v,i){v.style.opacity=i===0?(dx>28?1:0):(dx<-28?1:0)});}
+      }
+      if(slug==="stack-cards"){
+        var top=stage.querySelector(".topCard");
+        if(top)top.style.transform="translate("+dx+"px,"+(dy*.4)+"px) rotate("+(dx/10)+"deg)";
+      }
+      if(slug==="carousel-3d"){
+        var ring=stage.querySelector(".ring");
+        if(ring)ring.style.transform="rotateY("+(drag.rot+dx*.7)+"deg)";
+      }
+      if(slug==="slide-to-confirm"){
+        var box=stage.querySelector(".fx-slide-to-confirm"),knob=stage.querySelector(".knob"),bar=stage.querySelector(".fillBar");
+        if(box&&knob){var maxK=box.offsetWidth-knob.offsetWidth-10;
+          var kl=Math.max(5,Math.min(maxK,5+dx));knob.style.left=kl+"px";
+          if(bar)bar.style.width=(kl+knob.offsetWidth)+"px";
+          if(kl>=maxK-2&&!stage.classList.contains("on")){
+            stage.classList.add("on");knob.textContent="✓";
+            stage.querySelector(".slideLbl").textContent="Order terkonfirmasi! 🎉";
+            burstConfetti(stage);SFX.success();
+          }}
+      }
+      if(slug==="pull-refresh"&&dy>34&&!stage.classList.contains("on")){
+        stage.classList.add("on");fxSound(a);
+        setTimeout(function(){stage.classList.remove("on");toast("🔄 Katalog dimuat ulang!")},1100);
+      }
+    }
+  }
+  stage.addEventListener("pointermove",function(ev){moveFx(pos(ev))});
+  stage.addEventListener("pointerdown",function(ev){
+    var p=pos(ev); drag={x:p.x,y:p.y,rot:0};
+    var ring=stage.querySelector(".ring");
+    if(ring){var m=/rotateY\((-?[\d.]+)deg\)/.exec(ring.style.transform||"");drag.rot=m?parseFloat(m[1]):0}
+    if(/trail/.test(slug))spawnTrail(p);
+    if(slug==="ripple-click"){
+      var btnEl=stage.querySelector(".fxBtn");
+      if(btnEl){var br=btnEl.getBoundingClientRect(),rip=document.createElement("span");
+        rip.className="rip";rip.style.left=(ev.clientX-br.left)+"px";rip.style.top=(ev.clientY-br.top)+"px";
+        btnEl.appendChild(rip);setTimeout(function(){rip.remove()},800);}
+    }
+    if(slug==="hold-to-fill"){
+      var hold=stage.querySelector(".fx-hold-to-fill");holdStart=Date.now();
+      clearInterval(holdTimer);
+      holdTimer=setInterval(function(){
+        var f=Math.min(1,(Date.now()-holdStart)/1100);
+        hold.style.setProperty("--hold",f);
+        hold.querySelector("i").textContent=f>=1?"✓":Math.round(f*100)+"%";
+        if(f>=1){clearInterval(holdTimer);burstBits(stage,["⭐","✨","🎉"]);SFX.success();toast("🎉 Tahan berhasil, penuh!")}
+      },40);
+    }
+  });
+  function endDrag(){
+    if(holdTimer){clearInterval(holdTimer);holdTimer=null;
+      var hold=stage.querySelector(".fx-hold-to-fill");
+      if(hold&&parseFloat(hold.style.getPropertyValue("--hold")||0)<1){
+        hold.style.setProperty("--hold",0);hold.querySelector("i").textContent="TAHAN";}}
+    if(!drag)return; drag=null;
+    var card=stage.querySelector(".fx-swipe-card");
+    if(card)setTimeout(function(){card.style.transform="";card.querySelectorAll(".verdict").forEach(function(v){v.style.opacity=0})},260);
+    var top=stage.querySelector(".topCard");
+    if(top&&Math.abs(parseFloat((/translate\((-?[\d.]+)px/.exec(top.style.transform||"")||[0,0])[1]))>70){
+      top.style.transition="transform .4s";top.style.transform="translateX(260px) rotate(24deg)";
+      setTimeout(function(){top.style.transition="";top.style.transform=""},650);
+    }else if(top)top.style.transform="";
+    if(slug==="slide-to-confirm"&&!stage.classList.contains("on")){
+      var knob=stage.querySelector(".knob"),bar=stage.querySelector(".fillBar");
+      if(knob)knob.style.left="5px";if(bar)bar.style.width="54px";
+    }
+  }
+  stage.addEventListener("pointerup",endDrag);
+  stage.addEventListener("pointercancel",endDrag);
+  stage.addEventListener("pointerleave",function(){
+    var tilt=stage.querySelector(".fx-tilt-card-3d,.fx-tilt-follow");if(tilt)tilt.style.transform="";
+    var mag=stage.querySelector(".fx-magnetic-button,.fx-magnetic-hover,.fx-magnetic-card");if(mag)mag.style.transform="";
+  });
+  stage.addEventListener("click",function(){
+    stage.classList.remove("play");void stage.offsetWidth;stage.classList.add("play");
+    fxSound(a);
+    if(FX_TOGGLE[slug])stage.classList.toggle("on");
+    if(slug==="like-burst"){
+      var heart=stage.querySelector(".fx-like-burst");
+      heart.textContent=stage.classList.contains("on")?"❤️":"🤍";
+      if(stage.classList.contains("on"))burstBits(stage,["❤️","💖","💗"]);
+    }
+    if(slug==="sparkle-burst")burstBits(stage,["✨","⭐","💫"]);
+    if(/confetti/.test(slug))burstConfetti(stage);
+    if(slug==="blob-menu"){
+      stage.classList.toggle("on");
+      stage.querySelector(".blob").innerHTML=stage.classList.contains("on")?"🏠 🛍️ 🛒 👤":"☰";
+    }
+    if(slug==="gooey-bottom-nav"||slug==="liquid-tabs"||slug==="dynamic-pill-nav"||slug==="tabs-indicator"){
+      var nav=stage.querySelector(".fxGooey,.fx-tabs-indicator");
+      if(nav){var items=nav.querySelectorAll("b"),cur=0;
+        items.forEach(function(b,j){if(b.classList.contains("on"))cur=j});
+        var nxt=(cur+1)%items.length;
+        items.forEach(function(b,j){b.classList.toggle("on",j===nxt)});
+        var drop=nav.querySelector(".drop"),line=nav.querySelector(".line");
+        if(drop)drop.style.left=(6+nxt*((nav.offsetWidth-12)/items.length))+"px";
+        if(line)line.style.left=(8+nxt*((nav.offsetWidth-16)/items.length))+"px";
+      }
+    }
+    if(slug==="rotating-words"){
+      var words=["cepat","lucu","premium","gemes"],rot=stage.querySelector(".rot");
+      var wi=(words.indexOf(rot.textContent)+1)%words.length;rot.textContent=words[wi];
+    }
+    if(slug==="scramble-text"){
+      var el=stage.querySelector(".fx-scramble-text"),word=el.getAttribute("data-word"),
+          chars="!<>-_\\/[]{}—=+*^?#",frame=0;
+      var iv=setInterval(function(){frame++;
+        el.textContent=word.split("").map(function(ch,i){
+          return i<frame/2?ch:chars[Math.floor(Math.random()*chars.length)]}).join("");
+        if(frame>word.length*2){el.textContent=word;clearInterval(iv)}
+      },55);
+    }
+    if(slug==="animated-counter"){
+      var num=stage.querySelector(".countNum"),target=1250,t0=Date.now();
+      var civ=setInterval(function(){var f=Math.min(1,(Date.now()-t0)/1100);
+        num.textContent=Math.round(target*(1-Math.pow(1-f,3))).toLocaleString("id-ID")+"+";
+        if(f>=1)clearInterval(civ)},40);
+    }
+    if(slug==="pricing-toggle"){
+      var price=stage.querySelector(".price"),lbl=stage.querySelector(".perLbl");
+      var yearly=lbl.textContent==="Bulanan";
+      lbl.textContent=yearly?"Tahunan 🎉":"Bulanan";
+      price.textContent=yearly?"Rp400.000":"Rp40.000";
+    }
+    if(slug==="quantity-stepper"){
+      var qty=stage.querySelector(".qty");qty.textContent=parseInt(qty.textContent,10)%9+1;
+    }
+    if(slug==="copy-success"){
+      stage.querySelector(".cpLbl").textContent=stage.classList.contains("on")?"Tersalin! ✓":"Salin Kode";
+      stage.querySelector(".ic").textContent=stage.classList.contains("on")?"✓":"📋";
+    }
+    if(slug==="carousel-3d"){
+      var ring2=stage.querySelector(".ring"),m2=/rotateY\((-?[\d.]+)deg\)/.exec(ring2.style.transform||"");
+      ring2.style.transform="rotateY("+((m2?parseFloat(m2[1]):0)-72)+"deg)";
+    }
+  });
+}
+function fxHint(a){
+  var slug=fxSlug(a.name);
+  if(/drag|swipe|stack|carousel|slide-to|pull/.test(slug))return "↔ seret";
+  if(/hold/.test(slug))return "⏱ tahan";
+  if(/trail|spotlight|tilt|magnetic|parallax/.test(slug))return "👆 gerakkan";
+  return "▶ coba";
 }
 
 /* ---------- katalog customer ---------- */
@@ -754,7 +1370,7 @@ function renderGrid(){
     var locked=lvIdx(a.min_level)>ul, isPicked=!!picked[a.id];
     return '<article class="acard'+(isPicked?" picked":"")+(locked?" locked":"")+'">'
       +'<button class="stage" data-stage="'+esc(a.id)+'" style="background:'+STAGE_BG[(a.seed||1)%STAGE_BG.length]+'" aria-label="Coba demo '+esc(a.name)+'">'
-      +previewHTML(a)+'<span class="hint">▶ coba</span></button>'
+      +previewHTML(a)+'<span class="hint">'+fxHint(a)+'</span></button>'
       +'<div class="abody"><div class="meta"><span class="tag lvtag">'+esc(LEVELS[lvIdx(a.min_level)].name)+'</span>'
       +'<span class="tag">'+esc(a.category)+"</span>"+(locked?'<span class="tag goldtag">🔒 terkunci</span>':"")+"</div>"
       +"<h3>"+esc(a.name)+"</h3><p>"+esc(a.description)+"</p>"
@@ -766,12 +1382,7 @@ function renderGrid(){
   $("moreBtn").classList.toggle("hidden",list.length<=showCount);
   $("gridInfo").textContent="Menampilkan "+shown.length+" dari "+list.length+" animasi";
   Array.prototype.forEach.call(document.querySelectorAll("[data-stage]"),function(el){
-    el.onclick=function(){
-      var a=findAnim(el.getAttribute("data-stage")); if(!a)return;
-      el.classList.remove("play"); void el.offsetWidth; el.classList.add("play");
-      tone(440+((a.seed||1)%12)*45,.14,"triangle",.13,0,660+((a.seed||1)%12)*45);
-      if(a.preview_type==="confetti"||/Confetti|Sparkle|Burst/.test(a.name))burstConfetti(el);
-    };
+    var a=findAnim(el.getAttribute("data-stage")); if(a)bindStage(el,a);
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(el){
     el.onclick=function(){togglePick(el.getAttribute("data-pick"))};
@@ -805,18 +1416,17 @@ function updatePickUI(){
   $("bottomSub").textContent=n===0?"Pilih animasi favoritmu dulu ya":(mx!==Infinity&&n>=mx?"Batas level tercapai — siap kirim! 🎉":"Masih bisa pilih "+(mx===Infinity?"sebanyaknya":(mx-n)+" lagi"));
 }
 function renderSounds(){
-  var ul=userLv();
+  /* Pilihan suara klik bebas semua level (keputusan Wibi): tidak ada kunci level. */
   $("soundGrid").innerHTML=SOUNDS.map(function(s){
-    var locked=s.level>ul, on=pickedSound===s.id;
-    return '<button class="soundCard'+(on?" on":"")+(locked?" lockedS":"")+'" data-sound="'+s.id+'">'
+    var on=pickedSound===s.id;
+    return '<button class="soundCard'+(on?" on":"")+'" data-sound="'+s.id+'">'
       +'<span class="radioDot"><i></i></span><span style="flex:1"><b>'+esc(s.name)+"</b>"
       +'<span style="display:block;color:var(--mut);font-weight:700;font-size:.83rem">'+esc(s.desc)+"</span></span>"
-      +'<span class="tag '+(locked?"goldtag":"lvtag")+'">'+(locked?"🔒 ":"")+esc(LEVELS[s.level].name)+"</span></button>";
+      +'<span class="tag goldtag">Bebas semua level</span></button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-sound]"),function(el){
     el.onclick=function(){
       var s=SOUNDS.filter(function(x){return x.id===el.getAttribute("data-sound")})[0];
-      if(s.level>userLv()){SFX.locked();toast("🔒 Suara "+s.name+" khusus level "+LEVELS[s.level].name+" ke atas.");return}
       pickedSound=s.id; playSoundStyle(s.id); renderSounds(); toast("🔊 Suara klik: "+s.name);
     };
   });
