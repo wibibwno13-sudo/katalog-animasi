@@ -1,0 +1,25 @@
+{
+  "background_color": "#fff7e8",
+  "description": "Pilih animasi dan suara klik web kamu sesuai level paket WIbuyyyy.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "id",
+  "name": "Katalog Animasi WIbuyyyy",
+  "scope": "./",
+  "short_name": "Animasi WIbuyyyy",
+  "start_url": "./index.html",
+  "theme_color": "#fff7e8"
+}
